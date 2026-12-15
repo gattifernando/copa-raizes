@@ -1,6 +1,6 @@
 # 🧩 Task 011 — Placar histórico Casados × Solteiros
 
-- Status: pending
+- Status: cancelled
 - Type: feat
 - Assignee: fernando-gatti
 - Group: fase-4-evolucao
@@ -17,3 +17,4 @@ A disputa entre Casados e Solteiros é o fio condutor das copas oficiais (Desafi
 ## Notes
 - Depende de: task-005
 - Ideia, não obrigatória para a migração.
+- Cancelada: o Fernando decidiu que não precisa. O placar (2 a 2) segue nos textos da Copa Raízes 2024.

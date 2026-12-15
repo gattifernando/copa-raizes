@@ -48,6 +48,7 @@ const grandes = await Promise.all(
           src={foto.imagem}
           alt={foto.alt}
           formats={['avif', 'webp']}
+          fallbackFormat="jpg"
           widths={[800, 1200, Math.min(1600, foto.imagem.width)]}
           sizes="90vw"
           loading="lazy"

@@ -9,4 +9,5 @@ resumo: >-
 imagem: ../../assets/eventos/raizes_2024_especial.jpg
 imagemAlt: Equipes do Especial de Natal 2024 reunidas ao lado do troféu da Copa Raízes
 oficial: true
+pagina: copa-raizes-2024
 ---
