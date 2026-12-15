@@ -11,4 +11,8 @@ export default defineConfig({
   build: {
     format: 'file',
   },
+  // Mantém aspas retas e "..." como estão escritos (igual à linha do tempo e ao site antigo).
+  markdown: {
+    smartypants: false,
+  },
 });

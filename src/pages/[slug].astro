@@ -1,0 +1,160 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Galeria from '../components/Galeria.astro';
+import LinhaDoTempo from '../components/LinhaDoTempo.astro';
+import Base from '../layouts/Base.astro';
+import { dataIso, formatarDataLonga } from '../utils/datas';
+import { textoComEnfase } from '../utils/texto';
+
+export const getStaticPaths = (async () => {
+  const eventos = await getCollection('eventos');
+  const comPagina = eventos.filter((e) => e.data.pagina && e.data.conteudoPagina);
+
+  const slugs = comPagina.map((e) => e.data.pagina);
+  const repetido = slugs.find((s, i) => slugs.indexOf(s) !== i);
+  if (repetido) throw new Error(`Mais de um evento tem conteudoPagina para "${repetido}".`);
+  for (const e of eventos) {
+    if (e.data.pagina && !slugs.includes(e.data.pagina)) {
+      throw new Error(`O evento "${e.id}" aponta para "${e.data.pagina}", que não tem conteúdo.`);
+    }
+  }
+
+  return comPagina.map((evento) => ({ params: { slug: evento.data.pagina }, props: { evento } }));
+}) satisfies GetStaticPaths;
+
+const { evento } = Astro.props;
+const e = evento.data;
+// biome-ignore lint/style/noNonNullAssertion: getStaticPaths só gera páginas com conteudoPagina.
+const pagina = e.conteudoPagina!;
+const titulo = pagina.titulo ?? e.titulo;
+const ano = e.data.getUTCFullYear();
+const { Content } = await render(evento);
+---
+
+<Base
+  titulo={`Copa Raízes - ${titulo} ${ano}`}
+  descricao={pagina.descricao}
+  imagem={pagina.imagemCompartilhamento ?? pagina.galeria[0]?.imagem}
+>
+  <header class="jogo" id="topo">
+    <Image
+      src={pagina.topo}
+      alt={pagina.topoAlt}
+      widths={[800, 1280, pagina.topo.width]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </header>
+
+  <section class="sobre">
+    <div class="container">
+      <h1 class:list={{ trofeu: e.oficial }}>{titulo}</h1>
+      <p class="data">
+        <time datetime={dataIso(e.data)}>{formatarDataLonga(e.data, pagina.dataFim)}</time>
+      </p>
+      <Content />
+
+      <h2 class="escalacao">Escalação:</h2>
+      {pagina.escalacao.map((time) => (
+        <>
+          <h3>{time.time}</h3>
+          <p set:html={textoComEnfase(time.jogadores)} />
+        </>
+      ))}
+    </div>
+  </section>
+
+  <section class="detalhes">
+    <div class="container">
+      <h2 class="titulo-jogos">{pagina.tituloJogos}</h2>
+      <Galeria fotos={pagina.galeria} rotulo={`Fotos: ${titulo}`} />
+      {pagina.videos.map((video) => (
+        <div class="video">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+            title={video.titulo}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <LinhaDoTempo />
+</Base>
+
+<style>
+.jogo {
+  height: auto;
+  width: 100vw;
+  padding: 0;
+}
+
+.sobre {
+  color: var(--clara);
+}
+
+.escalacao {
+  color: var(--principal);
+  font-size: 1.5rem;
+}
+
+.detalhes {
+  background: var(--clara);
+  color: var(--secundaria);
+}
+
+/* Era um <h1>: mesmo visual, mas a página fica com um só h1. */
+.titulo-jogos {
+  font-size: 3rem;
+  line-height: 4rem;
+  margin-top: 0.67em;
+  margin-bottom: 40px;
+}
+
+.video {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.video iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media screen and (max-width: 768px) {
+  .jogo {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .jogo img {
+    margin-top: 100px;
+    height: 20vh;
+    width: max-content;
+  }
+
+  .sobre {
+    padding: 20px;
+  }
+
+  .titulo-jogos {
+    font-size: 2rem;
+    line-height: 3rem;
+  }
+}
+</style>
