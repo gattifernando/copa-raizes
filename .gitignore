@@ -7,8 +7,17 @@ logs
 .DS_Store
 .fleet
 .idea
+.tool-versions
 
 # Local env files
 .env
 .env.*
 !.env.example
+
+# Astro
+dist/
+.astro/
+node_modules/
+
+# Wrangler
+.wrangler/

@@ -34,7 +34,7 @@ O processo de tarefas é o mesmo do Jujuba (`~/projetos/DEV/jhulia/jujuba`).
 
 ## Comandos
 
-Definidos na task-001; atualizar aqui quando existirem.
+Node 24 e pnpm 11 (`.tool-versions` local, fora do Git; `.node-version` para a Cloudflare).
 
 ```bash
 pnpm install
@@ -42,5 +42,9 @@ pnpm dev        # http://localhost:4321
 pnpm build      # gera dist/
 pnpm preview
 pnpm check      # astro check
-pnpm lint | format
+pnpm lint       # biome check (só src/ e configs da raiz)
+pnpm format     # biome check --write
+pnpm wrangler dev   # serve o dist/ como na Cloudflare (testar rotas)
 ```
+
+Cloudflare: conta **Copa Raízes**, Worker `copa-raizes` (`https://copa-raizes.copa-ra-zes.workers.dev/`), build pela integração Git.
