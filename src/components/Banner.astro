@@ -1,9 +1,13 @@
 ---
 import { Image } from 'astro:assets';
+import fundo from '../assets/bg.jpg';
 import logo from '../assets/copa.webp';
+import { urlCss } from '../utils/imagens';
+
+const estilo = `--fundo: ${await urlCss(fundo, fundo.width)}`;
 ---
 
-<header class="banner" id="topo">
+<header class="banner" id="topo" style={estilo}>
   <Image
     src={logo}
     widths={[400, 700, logo.width]}
@@ -28,7 +32,7 @@ import logo from '../assets/copa.webp';
   align-items: center;
   text-align: center;
   color: var(--clara);
-  background: url("../assets/bg.jpg") no-repeat center center fixed;
+  background: var(--fundo) no-repeat center center fixed;
   background-size: cover;
   animation: backgroundFade 2.5s ease-out forwards;
 }

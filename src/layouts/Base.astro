@@ -3,9 +3,11 @@ import '@fontsource-variable/raleway/wght.css';
 import '@fontsource-variable/raleway/wght-italic.css';
 import '@fontsource/rammetto-one/400.css';
 import '../styles/global.css';
+import trofeu from '../assets/trofeu-vetor.png';
 import Menu from '../components/Menu.astro';
 import Rodape from '../components/Rodape.astro';
 import Seo from '../components/Seo.astro';
+import { urlCss } from '../utils/imagens';
 
 interface Props {
   titulo: string;
@@ -16,10 +18,12 @@ interface Props {
 }
 
 const { titulo, descricao, imagem, temLinhaDoTempo } = Astro.props;
+// Ícone do .trofeu (global.css): até ~80 px no h1 da página; 160 px cobre telas 2x.
+const estilo = `--icone-trofeu: ${await urlCss(trofeu, 160)}`;
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" style={estilo}>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

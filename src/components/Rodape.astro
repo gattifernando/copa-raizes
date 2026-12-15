@@ -1,11 +1,16 @@
 ---
 import { Image } from 'astro:assets';
+import fundo from '../assets/bg.jpg';
+import instagram from '../assets/instagram.jpg';
 import trofeu from '../assets/trofeu.png';
+import { urlCss } from '../utils/imagens';
 
 const ano = new Date().getFullYear();
+// Ícone do Instagram exibido com 20 px: 40 px cobre telas 2x.
+const estilo = `--fundo: ${await urlCss(fundo, fundo.width)}; --instagram: ${await urlCss(instagram, 40)}`;
 ---
 
-<footer class="footer">
+<footer class="footer" style={estilo}>
   <div class="footer-content">
     <Image src={trofeu} width={160} alt="" class="footer-logo" />
     <span>
@@ -22,7 +27,7 @@ const ano = new Date().getFullYear();
   width: 100vw;
   min-height: 230px;
   color: var(--clara);
-  background: url("../assets/bg.jpg") no-repeat center center fixed;
+  background: var(--fundo) no-repeat center center fixed;
   background-position: bottom;
 }
 
@@ -43,7 +48,7 @@ const ano = new Date().getFullYear();
 .instagram {
   width: 20px;
   height: 20px;
-  background-image: url("../assets/instagram.jpg");
+  background-image: var(--instagram);
   background-size: cover;
   display: inline-block;
   border-radius: 100px;

@@ -71,7 +71,8 @@ h3,
 .trofeu::before {
   content: "";
   display: inline-block;
-  background-image: url("../assets/trofeu-vetor.png");
+  /* Versão otimizada definida no <html> por layouts/Base.astro. */
+  background-image: var(--icone-trofeu);
   background-repeat: no-repeat;
   background-size: 2.5rem;
   background-position: 50%;
