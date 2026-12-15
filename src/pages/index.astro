@@ -1,13 +1,40 @@
 ---
+import { getImage } from 'astro:assets';
+import logo from '../assets/copa.webp';
 import Banner from '../components/Banner.astro';
+import DadosEstruturados from '../components/DadosEstruturados.astro';
 import LinhaDoTempo from '../components/LinhaDoTempo.astro';
 import Base from '../layouts/Base.astro';
+import { local, organizacao, SITE } from '../utils/dadosEstruturados';
+
+const descricao =
+  'Copa Raízes - Campeonato de futebol que une famílias e celebra a paixão pelo esporte, promovendo integração e cultura.';
+const imagemLogo = await getImage({ src: logo, width: 512, format: 'png' });
+
+const dados = {
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE}/#site`,
+      url: `${SITE}/`,
+      name: 'Copa Raízes',
+      description: descricao,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': organizacao['@id'] },
+    },
+    {
+      ...organizacao,
+      description:
+        'Campeonato de futebol que promove união familiar e celebra o esporte, em Vinhático (Montanha - ES), desde o Natal de 2007.',
+      logo: new URL(imagemLogo.src, SITE).href,
+      location: local,
+    },
+  ],
+};
 ---
 
-<Base
-  titulo="Copa Raízes - Campeonato de Futebol"
-  descricao="Copa Raízes - Campeonato de futebol que une famílias e celebra a paixão pelo esporte, promovendo integração e cultura."
->
+<Base titulo="Copa Raízes - Campeonato de Futebol" descricao={descricao}>
+  <DadosEstruturados slot="head" dados={dados} />
   <Banner />
   <section class="sobre" id="o-que-e">
     <div class="container">

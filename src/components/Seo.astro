@@ -6,9 +6,10 @@ interface Props {
   titulo: string;
   descricao: string;
   imagem?: ImageMetadata | undefined;
+  indexar?: boolean | undefined;
 }
 
-const { titulo, descricao, imagem = imagemPadrao } = Astro.props;
+const { titulo, descricao, imagem = imagemPadrao, indexar = true } = Astro.props;
 
 const site = Astro.site ?? new URL('https://coparaizes.com.br');
 // Com build.format 'file', o caminho no build vem como /index.html ou /pagina.html.
@@ -23,7 +24,7 @@ const urlImagem = new URL(imagemSocial.src, site).href;
 
 <meta name="description" content={descricao}>
 <meta name="author" content="Fernando Gatti">
-<link rel="canonical" href={canonical}>
+{indexar ? <link rel="canonical" href={canonical}> : <meta name="robots" content="noindex">}
 {ehHome && (
   <meta name="google-site-verification" content="SU0qD7zc06FCztEDtE87QYJy7DC9t5OTl1r18NroUyA">
 )}

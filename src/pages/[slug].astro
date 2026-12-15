@@ -1,10 +1,12 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
+import DadosEstruturados from '../components/DadosEstruturados.astro';
 import Galeria from '../components/Galeria.astro';
 import LinhaDoTempo from '../components/LinhaDoTempo.astro';
 import Base from '../layouts/Base.astro';
+import { local, organizacao, SITE } from '../utils/dadosEstruturados';
 import { dataIso, formatarDataLonga } from '../utils/datas';
 import { textoComEnfase } from '../utils/texto';
 
@@ -31,13 +33,36 @@ const pagina = e.conteudoPagina!;
 const titulo = pagina.titulo ?? e.titulo;
 const ano = e.data.getUTCFullYear();
 const { Content } = await render(evento);
+const imagemCompartilhamento = pagina.imagemCompartilhamento ?? pagina.galeria[0]?.imagem;
+
+// SportsEvent para buscadores. Os times saem da escalação ("Walter FC:" → "Walter FC").
+const imagemEvento = await getImage({ src: pagina.topo, width: 1200, format: 'jpg' });
+const dados = {
+  '@type': 'SportsEvent',
+  name: `${titulo} ${ano}`,
+  description: pagina.descricao,
+  url: `${SITE}/${e.pagina}`,
+  image: new URL(imagemEvento.src, SITE).href,
+  startDate: dataIso(e.data),
+  endDate: dataIso(pagina.dataFim ?? e.data),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  sport: 'Futebol',
+  location: local,
+  organizer: { '@type': organizacao['@type'], name: organizacao.name, url: organizacao.url },
+  competitor: pagina.escalacao.map((time) => ({
+    '@type': 'SportsTeam',
+    name: time.time.replace(/:\s*$/, ''),
+  })),
+};
 ---
 
 <Base
   titulo={`Copa Raízes - ${titulo} ${ano}`}
   descricao={pagina.descricao}
-  imagem={pagina.imagemCompartilhamento ?? pagina.galeria[0]?.imagem}
+  imagem={imagemCompartilhamento}
 >
+  <DadosEstruturados slot="head" dados={dados} />
   <header class="jogo" id="topo">
     <Image
       src={pagina.topo}

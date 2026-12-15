@@ -15,9 +15,11 @@ interface Props {
   /** Imagem de compartilhamento; sem ela, usa a padrão da Copa. */
   imagem?: ImageMetadata;
   temLinhaDoTempo?: boolean;
+  /** false na 404: noindex e sem canonical. */
+  indexar?: boolean;
 }
 
-const { titulo, descricao, imagem, temLinhaDoTempo } = Astro.props;
+const { titulo, descricao, imagem, temLinhaDoTempo, indexar } = Astro.props;
 // Ícone do .trofeu (global.css): até ~80 px no h1 da página; 160 px cobre telas 2x.
 const estilo = `--icone-trofeu: ${await urlCss(trofeu, 160)}`;
 ---
@@ -28,9 +30,10 @@ const estilo = `--icone-trofeu: ${await urlCss(trofeu, 160)}`;
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{titulo}</title>
-    <Seo titulo={titulo} descricao={descricao} imagem={imagem} />
+    <Seo titulo={titulo} descricao={descricao} imagem={imagem} indexar={indexar} />
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <slot name="head" />
   </head>
   <body>
     <div class="indicador-leitura" aria-hidden="true"></div>
