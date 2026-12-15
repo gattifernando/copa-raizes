@@ -1,6 +1,6 @@
 # 🧩 Task 009 — Publicar na Cloudflare
 
-- Status: in-progress
+- Status: done
 - Type: chore
 - Assignee: fernando-gatti
 - Group: fase-3-implantacao
@@ -11,10 +11,10 @@ Publicar o site novo na Cloudflare no mesmo modelo do `jhulia-site`: Worker com 
 
 ## Tasks
 - [x] Remover do repositório o site antigo: `*.html` da raiz, `menu.html`, `timeline.html`, `css/`, `img/` (já migrados), `.htaccess`
-- [ ] Remover `.github/workflows/deploy.yml` (FTP) **no mesmo commit**, para o push não apagar/quebrar o site na Locaweb; apagar os secrets `FTP_*` do GitHub
+- [x] Remover `.github/workflows/deploy.yml` (FTP) **no mesmo commit**, para o push não apagar/quebrar o site na Locaweb; apagar os secrets `FTP_*` do GitHub
 - [x] Opcional: workflow de CI só com `pnpm lint && pnpm check && pnpm build` nos PRs
 - [x] No painel da Cloudflare: Workers & Pages → criar a partir do repositório `gattifernando/copa-raizes`, build `pnpm build`, deploy `npx wrangler deploy`; versão do Node/pnpm conforme o `jhulia-site` (lá o `.tool-versions` precisou sair do Git)
-- [ ] Conferir no `copa-raizes.<conta>.workers.dev`: as 4 páginas, endereços sem `.html`, 404, imagens, galeria, vídeo
+- [x] Conferir no `copa-raizes.<conta>.workers.dev`: as 4 páginas, endereços sem `.html`, 404, imagens, galeria, vídeo
 - [x] README atualizado (stack, comandos, deploy)
 
 ## Notes
@@ -29,4 +29,7 @@ Publicar o site novo na Cloudflare no mesmo modelo do `jhulia-site`: Worker com 
 - Situação do `workers.dev` hoje: serve o **site antigo** (HTML com `fetch()`), publicado a partir da `main` atual; o `robots.txt` que aparece lá é o gerado pela Cloudflare. O site novo só entra quando a `redesign` chegar à `main`.
 - O `wrangler` desta máquina não está logado, então as configurações de build do painel não foram conferidas daqui.
 - Passos que ficam com o Fernando: commit e push da `redesign`; no painel do Worker (Settings → Build): branch de produção `main`, build `pnpm build`, deploy `npx wrangler deploy`, diretório raiz `/` (Node e pnpm saem do `.node-version` e do `packageManager`); merge da `redesign` na `main`; apagar os secrets `FTP_SERVER`, `FTP_USERNAME` e `FTP_PASSWORD` no GitHub.
+- 15/12/2026: o primeiro push na `main` (merge da `redesign`) não gerou build: o painel mostrava "Este projeto está desconectado da sua conta Git" e a última implantação era uma versão antiga (`fa0f700d`, ID de versão da Cloudflare, não commit), sem nenhuma verificação da Cloudflare nos commits do GitHub. O Fernando religou o app da Cloudflare no GitHub e o build passou a rodar. Para testar, `a9aae78` acrescentou `<meta name="generator">` no `Base.astro`.
+- Conferido no `workers.dev` depois do build: `/`, `/desafio-de-natal`, `/taca-buscape` e `/copa-canelada` dão 200 com o HTML novo; `/copa-canelada.html` redireciona (307); `robots.txt` e `sitemap-index.xml` dão 200; `/nao-existe` e `/menu.html` dão 404 com a página nova; imagens de `/_astro/` dão 200.
+- Os secrets `FTP_*` do GitHub ficaram de ser apagados pelo Fernando.
 
