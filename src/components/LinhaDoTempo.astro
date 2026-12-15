@@ -11,7 +11,7 @@ const eventos = (await getCollection('eventos')).sort(
 
 <section class="anteriores" id="linha-do-tempo">
   <div class="container">
-    <h1>Linha do tempo</h1>
+    <h2 class="titulo-secao">Linha do tempo</h2>
     <p>
       Confira uma pequena linha do tempo com os principais momentos de disputas, confraternização e
       muita diversão que já ocorreram neste lugar.
@@ -29,7 +29,7 @@ const eventos = (await getCollection('eventos')).sort(
               widths={[400, e.imagem.width]}
               sizes="(max-width: 768px) 90vw, 360px"
             />
-            <h2 class:list={['titulo', { trofeu: e.oficial }]}>{e.titulo}</h2>
+            <h3 class:list={['titulo', { trofeu: e.oficial }]}>{e.titulo}</h3>
             <p class="data">
               <time datetime={dataIso(e.data)}>{e.dataTexto ?? formatarData(e.data)}</time>
             </p>
@@ -53,7 +53,11 @@ const eventos = (await getCollection('eventos')).sort(
   background: var(--principal);
 }
 
+/* Era um <h2>: mesmo visual (fonte de título, 1rem e as margens de h2). */
 .titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  margin-top: 0.83em;
   margin-bottom: 10px;
 }
 
@@ -117,16 +121,26 @@ const eventos = (await getCollection('eventos')).sort(
 
 .left {
   left: -1%;
-  animation: aparecerEsquerda 1ms ease-in-out;
-  animation-timeline: view();
-  animation-range: cover 0% cover 40%;
 }
 
 .right {
   left: 51%;
-  animation: aparecerDireita 1ms ease-in-out;
-  animation-timeline: view();
-  animation-range: cover 0% cover 40%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .left {
+      animation: aparecerEsquerda 1ms ease-in-out;
+      animation-timeline: view();
+      animation-range: cover 0% cover 40%;
+    }
+
+    .right {
+      animation: aparecerDireita 1ms ease-in-out;
+      animation-timeline: view();
+      animation-range: cover 0% cover 40%;
+    }
+  }
 }
 
 .right::after {

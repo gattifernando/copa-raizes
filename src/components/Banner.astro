@@ -34,17 +34,11 @@ const estilo = `--fundo: ${await urlCss(fundo, fundo.width)}`;
   color: var(--clara);
   background: var(--fundo) no-repeat center center fixed;
   background-size: cover;
-  animation: backgroundFade 2.5s ease-out forwards;
 }
 
 .animated-img {
   max-width: 40%;
   position: relative;
-  transform: scale(1.2);
-  opacity: 0;
-  animation: imgFade 1.5s ease-out forwards;
-  animation-delay: 0.5s;
-  will-change: transform;
 }
 
 /* animação indicando scroll */
@@ -63,7 +57,25 @@ const estilo = `--fundo: ${await urlCss(fundo, fundo.width)}`;
   height: 40px;
   background-image: url("../assets/seta.png");
   background-size: cover;
-  animation: bounce 1.5s infinite;
+}
+
+/* Sem preferência por menos movimento: entrada do fundo e do logo e a seta pulando. */
+@media (prefers-reduced-motion: no-preference) {
+  .banner {
+    animation: backgroundFade 2.5s ease-out forwards;
+  }
+
+  .animated-img {
+    transform: scale(1.2);
+    opacity: 0;
+    animation: imgFade 1.5s ease-out forwards;
+    animation-delay: 0.5s;
+    will-change: transform;
+  }
+
+  .scroll-down .arrow {
+    animation: bounce 1.5s infinite;
+  }
 }
 
 @media screen and (max-width: 768px) {

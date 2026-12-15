@@ -18,7 +18,13 @@ const linkLinhaDoTempo = temLinhaDoTempo ? '#linha-do-tempo' : '/#linha-do-tempo
         <li class="navbar-item"><a href="/" class="navbar-link">Página Inicial</a></li>
         <li>
           <a href="#topo">
-            <Image src={logo} width={160} alt="Voltar ao topo" class="navbar-logo" />
+            <Image
+              src={logo}
+              width={160}
+              alt="Voltar ao topo"
+              class="navbar-logo"
+              loading="eager"
+            />
           </a>
         </li>
         <li class="navbar-item">
@@ -40,11 +46,19 @@ const linkLinhaDoTempo = temLinhaDoTempo ? '#linha-do-tempo' : '/#linha-do-tempo
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
   z-index: 1000;
   padding: 10px 0 25px 0;
-  animation: fadeIn 0.5s ease-in forwards;
-  animation-timeline: scroll();
-  /* Era "cover 0% 10%": o minificador reescreve isso como "cover 10%", que muda o sentido.
-     Numa timeline de scroll() o nome "cover" não tem efeito, então "0% 10%" é o mesmo intervalo. */
-  animation-range: 0% 10%;
+}
+
+/* O menu aparece ao rolar o começo da página. Sem suporte (ou com menos movimento), fica sempre visível. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 769px) {
+  @supports (animation-timeline: scroll()) {
+    .navbar {
+      animation: fadeIn 0.5s ease-in forwards;
+      animation-timeline: scroll();
+      /* Era "cover 0% 10%": o minificador reescreve isso como "cover 10%", que muda o sentido.
+         Numa timeline de scroll() o nome "cover" não tem efeito, então "0% 10%" é o mesmo intervalo. */
+      animation-range: 0% 10%;
+    }
+  }
 }
 
 .navbar-content {
@@ -89,7 +103,29 @@ const linkLinhaDoTempo = temLinhaDoTempo ? '#linha-do-tempo' : '/#linha-do-tempo
 @media screen and (max-width: 768px) {
   .navbar {
     padding: 10px 0 50px 0;
-    animation: none;
+  }
+
+  /* Cabe em 375 px numa linha só, sem encostar na borda. */
+  .navbar-list {
+    padding-left: 0;
+  }
+
+  .navbar-item {
+    white-space: nowrap;
+  }
+
+  .navbar-link {
+    padding: 5px 6px;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .navbar-item {
+    font-size: 14px;
+  }
+
+  .navbar-link {
+    padding: 5px 2px;
   }
 }
 </style>

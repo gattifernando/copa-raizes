@@ -46,14 +46,24 @@ const estilo = `--icone-trofeu: ${await urlCss(trofeu, 160)}`;
 </html>
 
 <style>
+/* Barra de leitura (progresso da rolagem). Sem animation-timeline ela ficaria cheia o tempo
+   todo, então só existe onde há suporte. Acompanha a rolagem da pessoa: fica também com
+   menos movimento. */
 .indicador-leitura {
-  background: #f6e01a;
-  position: fixed;
-  height: 1%;
-  inset: 99% 0 0% 0;
-  transform-origin: left;
-  animation: scroll 1ms ease-in-out;
-  animation-timeline: scroll();
-  z-index: 1000;
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .indicador-leitura {
+    display: block;
+    background: #f6e01a;
+    position: fixed;
+    height: 1%;
+    inset: 99% 0 0% 0;
+    transform-origin: left;
+    animation: scroll 1ms ease-in-out;
+    animation-timeline: scroll();
+    z-index: 1000;
+  }
 }
 </style>

@@ -251,6 +251,18 @@ for (const bloco of document.querySelectorAll<HTMLElement>('[data-galeria]')) {
   transform: scale(1.05);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .galeria img,
+  .lightbox {
+    transition: none;
+  }
+
+  .galeria a:hover img,
+  .galeria a:focus-visible img {
+    transform: none;
+  }
+}
+
 @media screen and (max-width: 768px) {
   .galeria {
     grid-template-columns: 1fr;

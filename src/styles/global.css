@@ -9,17 +9,23 @@
   --fonte-titulo: "Rammetto One", sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   margin: 0;
   padding: 0;
-  overflow: hidden;
-  overflow-y: scroll;
   background: var(--escura);
   font-family: var(--fonte-texto);
+}
+
+/* As animações de entrada (escala e deslocamento) não podem criar rolagem horizontal.
+   Antes era "overflow: hidden" no body, que no celular não impedia a página de abrir mais larga. */
+main {
+  overflow-x: clip;
 }
 
 /* estilos gerais */
@@ -36,11 +42,17 @@ section {
   width: min(80ch, 100%);
 }
 
-h1 {
+h1,
+.titulo-secao {
   font-family: var(--fonte-titulo);
   font-size: 3rem;
   line-height: 4rem;
   margin-bottom: 20px;
+}
+
+/* h2 com o visual de h1 (cada página tem um h1 só). */
+.titulo-secao {
+  margin-top: 0.67em;
 }
 
 h2 {
@@ -58,14 +70,20 @@ img {
   height: auto;
 }
 
-h1,
-h2,
-h3,
-.data,
-.container > p {
-  animation: aparecer 1ms ease-in-out;
-  animation-timeline: view();
-  animation-range: cover 0% cover 30%;
+/* Animações por rolagem: só onde o navegador tem animation-timeline e a pessoa não pediu
+   menos movimento. Fora disso o conteúdo aparece direto. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    h1,
+    h2,
+    h3,
+    .data,
+    .container > p {
+      animation: aparecer 1ms ease-in-out;
+      animation-timeline: view();
+      animation-range: cover 0% cover 30%;
+    }
+  }
 }
 
 .trofeu::before {
@@ -129,7 +147,8 @@ h1.trofeu::before {
 }
 
 @media screen and (max-width: 768px) {
-  h1 {
+  h1,
+  .titulo-secao {
     font-size: 2rem;
     line-height: 3rem;
     margin-bottom: 20px;

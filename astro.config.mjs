@@ -13,6 +13,12 @@ export default defineConfig({
   trailingSlash: 'never',
   build: {
     format: 'file',
+    // O CSS do site é pequeno (~6 KB): dentro do HTML, não bloqueia a renderização com outra requisição.
+    inlineStylesheets: 'always',
+  },
+  // Miniaturas dos vídeos (VideoYoutube.astro): baixadas e otimizadas no build.
+  image: {
+    domains: ['i.ytimg.com'],
   },
   // Mantém aspas retas e "..." como estão escritos (igual à linha do tempo e ao site antigo).
   markdown: {

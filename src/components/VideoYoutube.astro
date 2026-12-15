@@ -1,0 +1,117 @@
+---
+/**
+ * Vídeo do YouTube com capa: a página mostra só a miniatura (baixada e otimizada no build)
+ * e um botão de play. O iframe (youtube-nocookie) só entra quando a pessoa clica, então
+ * nada do YouTube carrega antes disso: nem cookie, nem fonte, nem script.
+ * Sem JS, a capa é um link para o vídeo no YouTube.
+ */
+import { Picture } from 'astro:assets';
+
+interface Props {
+  id: string;
+  titulo: string;
+}
+
+const { id, titulo } = Astro.props;
+---
+
+<div class="video">
+  <a
+    class="capa"
+    href={`https://www.youtube.com/watch?v=${id}`}
+    data-video={id}
+    data-titulo={titulo}
+  >
+    <Picture
+      src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+      inferSize
+      alt=""
+      widths={[640, 960, 1280]}
+      sizes="(max-width: 768px) 90vw, 80ch"
+      formats={['avif', 'webp']}
+      fallbackFormat="jpg"
+      loading="lazy"
+    />
+    <span class="play" aria-hidden="true"></span>
+    <span class="visualmente-oculto">Assistir ao vídeo: {titulo}</span>
+  </a>
+</div>
+
+<script>
+for (const capa of document.querySelectorAll<HTMLAnchorElement>('.video .capa')) {
+  capa.addEventListener('click', (evento) => {
+    // Ctrl/Cmd + clique continua abrindo o YouTube em outra aba.
+    if (evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+    evento.preventDefault();
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${capa.dataset.video}?autoplay=1`;
+    iframe.title = capa.dataset.titulo ?? 'Vídeo do YouTube';
+    iframe.allow =
+      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    capa.replaceWith(iframe);
+    iframe.focus();
+  });
+}
+</script>
+
+<style>
+.video {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.video :global(iframe),
+.capa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.capa {
+  display: block;
+  background: var(--escura);
+}
+
+.capa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Botão de play no formato do YouTube. */
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 48px;
+  translate: -50% -50%;
+  border-radius: 14px;
+  background: rgba(33, 33, 33, 0.8);
+  transition: background-color 0.2s;
+}
+
+.play::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -35% -50%;
+  border-style: solid;
+  border-width: 11px 0 11px 19px;
+  border-color: transparent transparent transparent #fff;
+}
+
+.capa:hover .play,
+.capa:focus-visible .play {
+  background: #f00;
+}
+</style>
