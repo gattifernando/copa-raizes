@@ -16,10 +16,10 @@ Hoje o `coparaizes.com.br` usa os nameservers da Locaweb (`ns1..3.locaweb.com.br
 - [x] Opcional: TXT `v=spf1 -all` e `_dmarc` com `p=reject`, para ninguém mandar e-mail falso em nome do domínio
 - [x] Trocar os nameservers no Registro.br para os da Cloudflare
 - [x] Custom domain do Worker: `coparaizes.com.br` e `www.coparaizes.com.br` (www → apex com redirecionamento 301)
-- [ ] SSL "Full (strict)" e "Always Use HTTPS"
-- [ ] Testar: `http://`, `https://`, `www`, os três endereços das copas e um endereço inexistente (404)
+- [x] SSL "Full (strict)" e "Always Use HTTPS"
+- [x] Testar: `http://`, `https://`, `www`, os três endereços das copas e um endereço inexistente (404)
 - [ ] Search Console: confirmar que a verificação continua e reenviar o sitemap
-- [ ] Depois de alguns dias estável: cancelar a hospedagem da Locaweb (site e e-mail)
+- [x] Depois de alguns dias estável: cancelar a hospedagem da Locaweb (site e e-mail)
 
 ## Notes
 - Depende de: task-009
@@ -49,4 +49,8 @@ Hoje o `coparaizes.com.br` usa os nameservers da Locaweb (`ns1..3.locaweb.com.br
 - `www`: serve o mesmo site (não redireciona); o `canonical` de cada página aponta para o endereço sem `www`. Redirecionamento 301 fica opcional, por regra, se o Fernando quiser.
 - Nameservers trocados no Registro.br para `sierra.ns.cloudflare.com` e `weston.ns.cloudflare.com`. Em 15/12/2026, 1.1.1.1 e 8.8.8.8 já respondiam com os IPs da Cloudflare; o resolvedor local ainda tinha o `191.252.83.248` em cache.
 - Teste direto nos IPs da Cloudflare: `https://` em `/`, `/copa-canelada`, `/taca-buscape` e `/desafio-de-natal` dão 200, `/nao-existe` dá 404, `www` dá 200, `server: cloudflare`, nenhum MX, SPF e DMARC corretos. **Falta**: `http://` respondia 200 sem redirecionar (ligar "Sempre usar HTTPS").
+- "Sempre usar HTTPS" ligado. Teste (15/12/2026, nos IPs da Cloudflare): `http://` do apex e do `www` dá 301 para o mesmo caminho em `https://`; `https://` em `/`, nas três copas, `robots.txt` e `sitemap-index.xml` dá 200; `/copa-canelada.html` dá 307 para `/copa-canelada`; `/nao-existe` dá 404; `server: cloudflare`. Certificado `CN=coparaizes.com.br` emitido pela Google Trust Services (renovação automática da Cloudflare). Canonical, sitemap e meta de verificação do Google apontam para `https://coparaizes.com.br`.
+- SSL "Full (strict)": não se aplica (o domínio é servido pelo Worker, sem servidor de origem); "Sempre usar HTTPS" é o que importa.
+- 15/12/2026: no mesmo dia da troca, o resolvedor da operadora do Fernando ainda devolvia o IP da Locaweb (`191.252.83.248`), onde o HTTPS já falhava (certificado `*.websiteseguro.com`) e o Chrome avisava "não dá suporte a uma conexão segura". É cache de DNS e passa sozinho. Locaweb cancelada no mesmo dia, por decisão do Fernando: quem ainda tiver o IP antigo em cache fica sem site por algumas horas, o que foi aceito.
+- Falta: Search Console (verificação e reenvio do sitemap).
 
