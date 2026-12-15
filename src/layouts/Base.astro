@@ -29,6 +29,7 @@ const estilo = `--icone-trofeu: ${await urlCss(trofeu, 160)}`;
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content={Astro.generator}>
     <title>{titulo}</title>
     <Seo titulo={titulo} descricao={descricao} imagem={imagem} indexar={indexar} />
     <link rel="icon" href="/favicon.png" type="image/png">
