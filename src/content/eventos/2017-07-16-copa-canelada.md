@@ -14,11 +14,38 @@ conteudoPagina:
   topoAlt: Jogadores da Copa Canelada posados no gramado
   escalacao:
     - time: 'Walter FC:'
-      jogadores: Fernando, Luis Freitas, Renatinho, Moita.
+      jogadores: Fernando, Luiz, Moita e Renatinho.
     - time: 'Márcio Araújo FC:'
-      jogadores: Alexandre, Bruxo, Felipe, Lecchi.
+      jogadores: Alexandre, Bruxo, Felipe e Lecchi.
     - time: 'David FC:'
-      jogadores: Aldeir, Helder, Zezinho.
+      jogadores: Aldeir, Helder, Zezinho e Felipe.
+  partidas:
+    - times:
+        - { time: Márcio Araújo FC, gols: 1 }
+        - { time: Walter FC, gols: 2 }
+    - times:
+        - { time: David FC, gols: 0 }
+        - { time: Walter FC, gols: 2 }
+    - times:
+        - { time: Márcio Araújo FC, gols: 1 }
+        - { time: Walter FC, gols: 1 }
+    - times:
+        - { time: Márcio Araújo FC, gols: 2 }
+        - { time: David FC, gols: 1 }
+      observacao: Renatinho jogou no lugar de Felipe no David FC.
+    - times:
+        - { time: Márcio Araújo FC, gols: 1 }
+        - { time: Walter FC, gols: 2 }
+    - times:
+        - { time: David FC, gols: 0 }
+        - { time: Walter FC, gols: 2 }
+    - times:
+        - { time: Márcio Araújo FC, gols: 1 }
+        - { time: Walter FC, gols: 2 }
+    - times:
+        - { time: David FC, gols: 2 }
+        - { time: Walter FC, gols: 0 }
+  classificacao: true
   galeria:
     - imagem: ../../assets/eventos/copa-canelada/01.jpg
       alt: Todos os jogadores da Copa Canelada posados no gramado
@@ -39,7 +66,7 @@ conteudoPagina:
     - imagem: ../../assets/eventos/copa-canelada/09.jpg
       alt: Jogadores em campo, vistos da lateral
   videos:
-    - id: KT1GqjgTIeU
+    - id: wrCqK32LNjY
       titulo: Vídeo da Copa Canelada (16/07/2017)
 ---
 
@@ -50,4 +77,7 @@ corridos entre 3 times no seu auge (kkkk).
 A regra é simples: o time que vence continua em campo, no fim, a equipe mais regular, com mais
 vitórias levanta o troféu. Dessa forma, **o time vencedor foi Walter FC, que teve 5 vitórias, 1
 empate e 1 derrota**. Seguido pelo Márcio Araújo FC, que teve 1 vitória, 1 empate e 3 derrotas.
-David FC só conseguiu 1 vitória e teve 3 derrotas sem nenhum empate.
+David FC só conseguiu 1 vitória e teve 3 derrotas sem nenhum empate. Como quem vence continua,
+o Walter FC também foi o time que mais jogou: 7 das 8 partidas.
+
+O artilheiro da copa foi **Felipe, com 5 gols**.

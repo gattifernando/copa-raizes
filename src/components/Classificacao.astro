@@ -1,0 +1,129 @@
+---
+/** Tabela de classificação calculada das partidas (ver utils/partidas.ts). */
+import { classificacao, type Partida } from '../utils/partidas';
+
+interface Props {
+  partidas: Partida[];
+}
+
+const linhas = classificacao(Astro.props.partidas);
+const saldo = (n: number) => (n > 0 ? `+${n}` : String(n));
+---
+
+<div class="tabela">
+  <table>
+    <caption class="visualmente-oculto">
+      Classificação final
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col" class="posicao"><abbr title="Posição">#</abbr></th>
+        <th scope="col" class="time">Time</th>
+        <th scope="col"><abbr title="Jogos">J</abbr></th>
+        <th scope="col"><abbr title="Vitórias">V</abbr></th>
+        <th scope="col"><abbr title="Empates">E</abbr></th>
+        <th scope="col"><abbr title="Derrotas">D</abbr></th>
+        <th scope="col"><abbr title="Gols pró">GP</abbr></th>
+        <th scope="col"><abbr title="Gols contra">GC</abbr></th>
+        <th scope="col"><abbr title="Saldo de gols">SG</abbr></th>
+      </tr>
+    </thead>
+    <tbody>
+      {linhas.map((l, i) => (
+        <tr class:list={{ campeao: i === 0 }}>
+          <td class="posicao">{i + 1}º</td>
+          <th scope="row" class="time">
+            {l.time}
+            {i === 0 && <span aria-hidden="true"> 🏆</span>}
+          </th>
+          <td>{l.jogos}</td>
+          <td class="vitorias">{l.vitorias}</td>
+          <td>{l.empates}</td>
+          <td>{l.derrotas}</td>
+          <td>{l.golsPro}</td>
+          <td>{l.golsContra}</td>
+          <td>{saldo(l.golsPro - l.golsContra)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+/* No celular, a tabela rola de lado sem alargar a página. */
+.tabela {
+  overflow-x: auto;
+  margin-bottom: 2rem;
+  border: 1px solid color-mix(in srgb, var(--principal) 35%, transparent);
+  border-top: 4px solid var(--principal);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--secundaria) 45%, var(--escura));
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--clara);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 10px 8px;
+  text-align: center;
+}
+
+thead th {
+  font-family: var(--fonte-titulo);
+  font-size: 0.7rem;
+  font-weight: normal;
+  color: var(--principal);
+}
+
+abbr {
+  text-decoration: none;
+  cursor: help;
+}
+
+tbody tr {
+  border-top: 1px solid color-mix(in srgb, var(--clara) 15%, transparent);
+}
+
+.time {
+  text-align: left;
+  white-space: nowrap;
+}
+
+tbody .time {
+  font-weight: bold;
+}
+
+.posicao {
+  width: 2.5rem;
+  opacity: 0.7;
+}
+
+.vitorias {
+  font-weight: bold;
+}
+
+.campeao .time,
+.campeao .vitorias,
+.campeao .posicao {
+  color: var(--principal);
+  opacity: 1;
+}
+
+@media screen and (max-width: 480px) {
+  th,
+  td {
+    padding: 8px 4px;
+  }
+
+  .posicao {
+    width: auto;
+    padding-left: 10px;
+  }
+}
+</style>

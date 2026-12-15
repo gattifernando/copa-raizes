@@ -16,3 +16,4 @@ Há imagens no repositório que nenhuma página usa (`2007.webp`, `ressacabol.we
 
 ## Notes
 - Depende de: task-005; conteúdo depende do Fernando.
+- O RessacaBol ganhou página na task-014 (`partidas` na coleção serve para outros eventos com times que mudam a cada jogo).

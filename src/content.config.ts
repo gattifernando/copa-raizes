@@ -5,6 +5,25 @@ import { z } from 'astro/zod';
 /** Data no formato AAAA-MM-DD, guardada como meia-noite UTC (ver src/utils/datas.ts). */
 const data = z.coerce.date();
 
+/** Time com a lista de jogadores. O nome termina em ":" ("Walter FC:"); jogadores aceitam *ênfase*. */
+const time = z.object({ time: z.string(), jogadores: z.string() });
+
+/**
+ * Time numa partida: nome sem ":" e gols marcados. Os jogadores, um a um, só quando o
+ * time muda de um jogo para outro (no RessacaBol); com times fixos, ficam na escalação.
+ */
+const timeNaPartida = z.object({
+  time: z.string(),
+  gols: z.number().int().min(0),
+  jogadores: z.array(z.string()).min(1).optional(),
+});
+
+const partida = z.object({
+  times: z.tuple([timeNaPartida, timeNaPartida]),
+  /** Nota curta, ex.: "Renatinho jogou no lugar de Felipe no David FC." */
+  observacao: z.string().optional(),
+});
+
 const eventos = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/eventos' }),
   schema: ({ image }) =>
@@ -39,7 +58,17 @@ const eventos = defineCollection({
           descricao: z.string(),
           topo: image(),
           topoAlt: z.string(),
-          escalacao: z.array(z.object({ time: z.string(), jogadores: z.string() })),
+          escalacao: z.array(time).default([]),
+          /**
+           * Partidas com escalação própria, quando os times mudam a cada jogo (Ressacabol).
+           * Partidas, um card por partida, depois da escalação (se houver uma).
+           */
+          partidas: z.array(partida).default([]),
+          /**
+           * Mostra a tabela de classificação, calculada das partidas. Só faz sentido com
+           * times fixos (na Copa Canelada; no RessacaBol os times mudam a cada jogo).
+           */
+          classificacao: z.boolean().default(false),
           /** Título da seção de fotos e vídeos. */
           tituloJogos: z.string().default('O jogo'),
           galeria: z.array(z.object({ imagem: image(), alt: z.string() })),

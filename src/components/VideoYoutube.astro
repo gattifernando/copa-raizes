@@ -13,6 +13,20 @@ interface Props {
 }
 
 const { id, titulo } = Astro.props;
+
+// Vídeos antigos (gravados em baixa resolução) não têm a capa maxresdefault (1280×720).
+// Nesses, usa a sddefault (640×480, 16:9 com faixas pretas em cima e embaixo) recortada em 16:9.
+// A consulta é só no build, como o download da capa.
+const maxres = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+const temMaxres = (await fetch(maxres, { method: 'HEAD' })).ok;
+const capa = temMaxres
+  ? { src: maxres, inferSize: true as const, widths: [640, 960, 1280] }
+  : {
+      src: `https://i.ytimg.com/vi/${id}/sddefault.jpg`,
+      width: 640,
+      height: 360,
+      fit: 'cover' as const,
+    };
 ---
 
 <div class="video">
@@ -23,10 +37,8 @@ const { id, titulo } = Astro.props;
     data-titulo={titulo}
   >
     <Picture
-      src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
-      inferSize
+      {...capa}
       alt=""
-      widths={[640, 960, 1280]}
       sizes="(max-width: 768px) 90vw, 80ch"
       formats={['avif', 'webp']}
       fallbackFormat="jpg"

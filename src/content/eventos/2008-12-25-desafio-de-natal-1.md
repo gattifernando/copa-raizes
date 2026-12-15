@@ -37,9 +37,9 @@ conteudoPagina:
     - imagem: ../../assets/eventos/desafio-de-natal/06.jpg
       alt: Lance perto do gol no campo de terra
   videos:
-    - id: ZP-btDg2He4
+    - id: JsQDR9OphmY
       titulo: 'Vídeo do Desafio de Natal #1 (25/12/2008)'
-    - id: bTc3p0Mkupk
+    - id: wNEpePObYMk
       titulo: 'Vídeo do Desafio de Natal #2 (26/12/2008)'
   imagemCompartilhamento: ../../assets/eventos/desafio-de-natal/04.jpg
 ---

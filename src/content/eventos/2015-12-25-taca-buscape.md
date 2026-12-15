@@ -33,7 +33,7 @@ conteudoPagina:
     - imagem: ../../assets/eventos/taca-buscape/06.jpg
       alt: Campeões de colete verde deitados no campo em frente à faixa da Arena
   videos:
-    - id: G3GiKnfWWxk
+    - id: mQsJeMDQQmM
       titulo: Vídeo da Taça Buscapé (25/12/2015)
 ---
 

@@ -44,7 +44,7 @@ O porquê e o contexto.
 | `fase-1-conteudo` | 1. Conteúdo e páginas | 003–006 |
 | `fase-2-qualidade` | 2. Qualidade | 007–008 |
 | `fase-3-implantacao` | 3. Implantação | 009–010 |
-| `fase-4-evolucao` | 4. Evolução | 011–013 |
+| `fase-4-evolucao` | 4. Evolução | 011–014 |
 
 ## Lista
 
@@ -63,3 +63,4 @@ O porquê e o contexto.
 | [011](task-011-placar-historico.md) | Placar histórico Casados × Solteiros | fase-4-evolucao | 1 | 005 |
 | [012](task-012-paginas-dos-amistosos.md) | Páginas dos amistosos | fase-4-evolucao | 2 | 005 |
 | [013](task-013-pagina-da-copa-raizes-2024.md) | Página da Copa Raízes 2024 | fase-4-evolucao | 1 | 005 |
+| [014](task-014-videos-no-canal-e-pagina-do-ressacabol.md) | Vídeos no canal, página do RessacaBol e partidas da Copa Canelada | fase-4-evolucao | 1 | 005 |

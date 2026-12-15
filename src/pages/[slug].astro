@@ -2,9 +2,11 @@
 import { getImage, Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
+import Classificacao from '../components/Classificacao.astro';
 import DadosEstruturados from '../components/DadosEstruturados.astro';
 import Galeria from '../components/Galeria.astro';
 import LinhaDoTempo from '../components/LinhaDoTempo.astro';
+import Partidas from '../components/Partidas.astro';
 import VideoYoutube from '../components/VideoYoutube.astro';
 import Base from '../layouts/Base.astro';
 import { local, organizacao, SITE } from '../utils/dadosEstruturados';
@@ -36,7 +38,14 @@ const ano = e.data.getUTCFullYear();
 const { Content } = await render(evento);
 const imagemCompartilhamento = pagina.imagemCompartilhamento ?? pagina.galeria[0]?.imagem;
 
-// SportsEvent para buscadores. Os times saem da escalação ("Walter FC:" → "Walter FC").
+// SportsEvent para buscadores. Os times saem da escalação e das partidas ("Walter FC:" → "Walter FC").
+const nomesDosTimes = [
+  ...new Set(
+    [...pagina.escalacao, ...pagina.partidas.flatMap((p) => p.times)].map((t) =>
+      t.time.replace(/:\s*$/, ''),
+    ),
+  ),
+];
 const imagemEvento = await getImage({ src: pagina.topo, width: 1200, format: 'jpg' });
 const dados = {
   '@type': 'SportsEvent',
@@ -51,10 +60,7 @@ const dados = {
   sport: 'Futebol',
   location: local,
   organizer: { '@type': organizacao['@type'], name: organizacao.name, url: organizacao.url },
-  competitor: pagina.escalacao.map((time) => ({
-    '@type': 'SportsTeam',
-    name: time.time.replace(/:\s*$/, ''),
-  })),
+  competitor: nomesDosTimes.map((name) => ({ '@type': 'SportsTeam', name })),
 };
 ---
 
@@ -83,13 +89,31 @@ const dados = {
       </p>
       <Content />
 
-      <h2 class="escalacao">Escalação:</h2>
-      {pagina.escalacao.map((time) => (
+      {pagina.escalacao.length > 0 && (
         <>
-          <h3>{time.time}</h3>
-          <p set:html={textoComEnfase(time.jogadores)} />
+          <h2 class="escalacao">Escalação:</h2>
+          {pagina.escalacao.map((time) => (
+            <>
+              <h3>{time.time}</h3>
+              <p set:html={textoComEnfase(time.jogadores)} />
+            </>
+          ))}
         </>
-      ))}
+      )}
+
+      {pagina.partidas.length > 0 && (
+        <>
+          <h2 class="escalacao">Partidas:</h2>
+          <Partidas partidas={pagina.partidas} />
+        </>
+      )}
+
+      {pagina.classificacao && pagina.partidas.length > 0 && (
+        <>
+          <h2 class="escalacao">Classificação:</h2>
+          <Classificacao partidas={pagina.partidas} />
+        </>
+      )}
     </div>
   </section>
 
