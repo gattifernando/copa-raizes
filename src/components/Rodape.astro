@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import trofeu from '../assets/trofeu.png';
+
+const ano = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer-content">
+    <Image src={trofeu} width={160} alt="" class="footer-logo" />
+    <span>
+      COPA RAÍZES © {ano}
+      <a href="https://instagram.com/coparaizes" class="instagram"
+        ><span class="visualmente-oculto">Instagram da Copa Raízes</span></a
+      >
+    </span>
+  </div>
+</footer>
+
+<style>
+.footer {
+  width: 100vw;
+  min-height: 230px;
+  color: var(--clara);
+  background: url("../assets/bg.jpg") no-repeat center center fixed;
+  background-position: bottom;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo {
+  width: 80px;
+  height: auto;
+  margin-top: -50px;
+  margin-left: -15px;
+}
+
+.instagram {
+  width: 20px;
+  height: 20px;
+  background-image: url("../assets/instagram.jpg");
+  background-size: cover;
+  display: inline-block;
+  border-radius: 100px;
+  margin-bottom: -5px;
+  margin-left: 10px;
+}
+</style>

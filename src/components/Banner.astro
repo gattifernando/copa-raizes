@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/copa.webp';
+---
+
+<header class="banner" id="topo">
+  <Image
+    src={logo}
+    widths={[400, 700, logo.width]}
+    sizes="(max-width: 768px) 80vw, 40vw"
+    alt="Logo da Copa Raízes, um campeonato de futebol que promove união familiar e celebra o esporte"
+    class="animated-img"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <a href="#o-que-e" class="scroll-down">
+    <span class="arrow"></span>
+    <span class="visualmente-oculto">Rolar para o conteúdo</span>
+  </a>
+</header>
+
+<style>
+.banner {
+  position: relative;
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--clara);
+  background: url("../assets/bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+  animation: backgroundFade 2.5s ease-out forwards;
+}
+
+.animated-img {
+  max-width: 40%;
+  position: relative;
+  transform: scale(1.2);
+  opacity: 0;
+  animation: imgFade 1.5s ease-out forwards;
+  animation-delay: 0.5s;
+  will-change: transform;
+}
+
+/* animação indicando scroll */
+.scroll-down {
+  position: absolute;
+  bottom: 100px;
+  left: calc(50% - 20px);
+  text-align: center;
+  color: var(--clara);
+  font-size: 1.2rem;
+}
+
+.scroll-down .arrow {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  background-image: url("../assets/seta.png");
+  background-size: cover;
+  animation: bounce 1.5s infinite;
+}
+
+@media screen and (max-width: 768px) {
+  .animated-img {
+    max-width: 80%;
+  }
+}
+</style>

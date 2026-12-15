@@ -1,0 +1,52 @@
+---
+import '@fontsource-variable/raleway/wght.css';
+import '@fontsource-variable/raleway/wght-italic.css';
+import '@fontsource/rammetto-one/400.css';
+import '../styles/global.css';
+import Menu from '../components/Menu.astro';
+import Rodape from '../components/Rodape.astro';
+import Seo from '../components/Seo.astro';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  /** Imagem de compartilhamento; sem ela, usa a padrão da Copa. */
+  imagem?: ImageMetadata;
+  temLinhaDoTempo?: boolean;
+}
+
+const { titulo, descricao, imagem, temLinhaDoTempo } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{titulo}</title>
+    <Seo titulo={titulo} descricao={descricao} imagem={imagem} />
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  </head>
+  <body>
+    <div class="indicador-leitura" aria-hidden="true"></div>
+    <Menu temLinhaDoTempo={temLinhaDoTempo} />
+    <main>
+      <slot />
+    </main>
+    <Rodape />
+  </body>
+</html>
+
+<style>
+.indicador-leitura {
+  background: #f6e01a;
+  position: fixed;
+  height: 1%;
+  inset: 99% 0 0% 0;
+  transform-origin: left;
+  animation: scroll 1ms ease-in-out;
+  animation-timeline: scroll();
+  z-index: 1000;
+}
+</style>

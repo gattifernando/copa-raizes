@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/raleway':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/rammetto-one':
+        specifier: ^5.3.1
+        version: 5.3.1
       astro:
         specifier: ^7.5.1
         version: 7.5.1(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
@@ -558,6 +564,12 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/raleway@5.3.1':
+    resolution: {integrity: sha512-TGHi5mqPBSOYs4SwDNbrcwxbDRiLAx2EJSLKtSQKYCcClB+MLKIDWm7SIpurYlxOCB1cJnfTxlDx5JQblqIh8A==}
+
+  '@fontsource/rammetto-one@5.3.1':
+    resolution: {integrity: sha512-jL4VuB0tkqjoMx2Xif1LvezDBi01aQYBSXJsZeMHSddd/3QlXb/Abwlgm3O+x8XsZzpv+A23OdIrRplgtc5K+w==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2748,6 +2760,10 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource-variable/raleway@5.3.1': {}
+
+  '@fontsource/rammetto-one@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 

@@ -1,16 +1,43 @@
 ---
-// Página provisória da task-001: só valida o build. O conteúdo vem na task-002.
-const titulo = 'Copa Raízes';
+import Banner from '../components/Banner.astro';
+import Base from '../layouts/Base.astro';
 ---
 
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{titulo}</title>
-  </head>
-  <body>
-    <h1>{titulo}</h1>
-    <p>Site novo em construção.</p>
-  </body>
-</html>
+<Base
+  titulo="Copa Raízes - Campeonato de Futebol"
+  descricao="Copa Raízes - Campeonato de futebol que une famílias e celebra a paixão pelo esporte, promovendo integração e cultura."
+>
+  <Banner />
+  <section class="sobre" id="o-que-e">
+    <div class="container">
+      <h1>O que é a Copa Raízes?</h1>
+      <p>
+        A Copa Raízes é um campeonato de futebol que promove união familiar e celebra o esporte. É
+        um evento que reúne famílias e amigos para diversão e confraternização.
+      </p>
+      <p>
+        O evento é realizado de forma esporádica e sem data definida, mas sempre no distrito de
+        Vinhático (cidade de Montanha), no extremo norte do Espírito Santo.
+      </p>
+      <p>
+        A Copa Raízes recebeu este nome agora, mas pretende representar e fazer memória de todas as
+        disputas realizadas neste local, desde o Natal de 2007 até os dias de hoje. Sendo assim, vai
+        também unificar e eternizar com menções no próprio troféu aquelas disputas que tiveram um
+        nível de organização maior e foram tidas como verdadeiras Copas. São elas: Desafio de Natal
+        2008 1 e 2; Taça Buscapé 2015, Copa Canelada 2017 e RessacaBol 2017.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+.sobre {
+  color: var(--clara);
+}
+
+@media screen and (max-width: 768px) {
+  .sobre {
+    padding: 20px;
+  }
+}
+</style>

@@ -1,0 +1,44 @@
+---
+import { getImage } from 'astro:assets';
+import imagemPadrao from '../assets/copa_1280x640.jpg';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  imagem?: ImageMetadata | undefined;
+}
+
+const { titulo, descricao, imagem = imagemPadrao } = Astro.props;
+
+const site = Astro.site ?? new URL('https://coparaizes.com.br');
+// Com build.format 'file', o caminho no build vem como /index.html ou /pagina.html.
+const caminho = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1');
+const canonical = new URL(caminho, site).href;
+const ehHome = caminho === '/';
+
+// Imagem de compartilhamento 1200×630 (proporção pedida por Facebook, LinkedIn e WhatsApp).
+const imagemSocial = await getImage({ src: imagem, width: 1200, height: 630, format: 'jpg' });
+const urlImagem = new URL(imagemSocial.src, site).href;
+---
+
+<meta name="description" content={descricao}>
+<meta name="author" content="Fernando Gatti">
+<link rel="canonical" href={canonical}>
+{ehHome && (
+  <meta name="google-site-verification" content="SU0qD7zc06FCztEDtE87QYJy7DC9t5OTl1r18NroUyA">
+)}
+
+<meta property="og:site_name" content="Copa Raízes">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content={titulo}>
+<meta property="og:description" content={descricao}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={urlImagem}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={titulo}>
+<meta name="twitter:description" content={descricao}>
+<meta name="twitter:image" content={urlImagem}>
