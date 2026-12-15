@@ -1,0 +1,26 @@
+# Confere os PRs. O deploy não passa por aqui: a Cloudflare (Workers Builds)
+# faz o build e publica sozinha a cada push na main.
+name: CI
+
+on:
+  pull_request:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # Versão do pnpm vem do "packageManager" do package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm check
+      - run: pnpm build

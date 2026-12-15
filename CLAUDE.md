@@ -2,7 +2,7 @@
 
 ## O projeto
 
-Site do [coparaizes.com.br](https://coparaizes.com.br): campeonato de futebol da família, em Vinhático (Montanha - ES). Em migração de HTML/CSS puro (FTP na Locaweb) para Astro na Cloudflare, no modelo do `jhulia-site` (`~/projetos/DEV/jhulia/jhulia-site`).
+Site do [coparaizes.com.br](https://coparaizes.com.br): campeonato de futebol da família, em Vinhático (Montanha - ES). Migrado de HTML/CSS puro (FTP na Locaweb) para Astro na Cloudflare, no modelo do `jhulia-site` (`~/projetos/DEV/jhulia/jhulia-site`).
 
 Leia antes de trabalhar:
 - [`docs/PLANO.md`](docs/PLANO.md): objetivo, situação atual, decisões e fases
@@ -22,7 +22,7 @@ O processo de tarefas é o mesmo do Jujuba (`~/projetos/DEV/jhulia/jujuba`).
 2. **Nada de `fetch` para montar página**: todo conteúdo sai no HTML do build.
 3. **Eventos são dados**: linha do tempo e páginas das copas saem da coleção; não escrever evento à mão em componente.
 4. **Imagens por `astro:assets`** (originais em `src/assets/`); `public/` só para o que precisa de URL fixa.
-5. Até a task-009, o site antigo (raiz, `css/`, `img/`) e o deploy por FTP continuam: não apagar nem mexer neles antes dessa task.
+5. O site antigo (HTML na raiz, `css/`, `img/`) e o deploy por FTP saíram do repositório na task-009; estão no histórico do Git. O deploy é só pela Cloudflare.
 6. Visual igual ao atual, salvo correções registradas na task.
 
 ## Convenções
