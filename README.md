@@ -1,44 +1,45 @@
-# Copa Raízes - Site Oficial
-[coparaizes.com.br](https://coparaizes.com.br)
+# Copa Raízes
 
-## 📋 Sobre o Projeto
+Site da [Copa Raízes](https://coparaizes.com.br), o campeonato de futebol da família em Vinhático (Montanha - ES): a história das disputas desde o Natal de 2007, a linha do tempo e as páginas das copas.
 
-A Copa Raízes é um campeonato de futebol que promove união familiar e celebra o esporte no distrito de Vinhático, cidade de Montanha, no extremo norte do Espírito Santo. Este repositório contém o código fonte do site oficial do evento.
+## Stack
 
-## 🚀 Tecnologias Utilizadas
+- [Astro](https://astro.build) estático, TypeScript estrito
+- Conteúdo na coleção `eventos` (`src/content/eventos/`, um arquivo Markdown por evento): a linha do tempo e as páginas das copas saem dela
+- Imagens em `src/assets/`, otimizadas no build por `astro:assets` (AVIF/WebP em vários tamanhos)
+- Fontes Raleway e Rammetto One pelo Fontsource (sem Google Fonts)
+- [Biome](https://biomejs.dev) para lint e formatação, `astro check` para tipos
+- Hospedagem: Cloudflare Workers com assets estáticos (`wrangler.jsonc` → `./dist`)
 
-- HTML5
-- CSS3
-- Google Fonts (Raleway e Rammetto One)
-- QUASE NADA DE JAVASCRIPT (tive que me render e usar kkk)
+## Comandos
 
-## 🎨 Features
+Node 24 e pnpm 11 (`.node-version` e `packageManager` no `package.json`).
 
-- Design responsivo
-- Header interativo com efeito de rolagem
-- Linha do tempo dos campeonatos anteriores
-- Otimização para SEO
-- Integração com redes sociais (Meta Tags)
-- Indicador de leitura
-- Animações suaves
+| Comando | O que faz |
+| --- | --- |
+| `pnpm install` | Instala as dependências |
+| `pnpm dev` | Servidor de desenvolvimento em `http://localhost:4321` |
+| `pnpm build` | Gera o site em `dist/` |
+| `pnpm preview` | Serve o `dist/` |
+| `pnpm wrangler dev` | Serve o `dist/` como na Cloudflare (endereços sem `.html`, 404) |
+| `pnpm check` | `astro check` |
+| `pnpm lint` | Biome (só `src/` e configs da raiz) |
+| `pnpm format` | Biome com correção |
 
-## 🤝 Contribuindo
+## Novo evento
 
-Contribuições são sempre bem-vindas! Para contribuir:
+1. Criar `src/content/eventos/AAAA-MM-DD-nome.md` (o esquema está em `src/content.config.ts`).
+2. Colocar as fotos em `src/assets/eventos/` (a miniatura da linha do tempo) e, se o evento tiver página, em `src/assets/eventos/<pagina>/`.
+3. Para ter página própria: preencher `pagina` (o endereço, ex.: `copa-canelada`) e `conteudoPagina` (topo, escalação, galeria, vídeos); o corpo do Markdown é o texto da página.
 
-1. Faça um Fork do projeto
-2. Crie uma Branch para sua Feature (`git checkout -b feature/NovaFeature`)
-3. Adicione suas mudanças (`git add .`)
-4. Commit suas mudanças (`git commit -m 'Adicionando nova feature'`)
-5. Faça o Push da Branch (`git push origin feature/NovaFeature`)
-6. Abra um Pull Request
+## Deploy
 
+Push na `main` → a Cloudflare (Workers Builds, conta Copa Raízes) roda `pnpm build` e `npx wrangler deploy`. Não há deploy pelo GitHub Actions; o workflow `CI` só confere os PRs (`lint`, `check` e `build`).
 
-## 👤 Autor
+- Worker: `copa-raizes` (`https://copa-raizes.copa-ra-zes.workers.dev/`)
+- Domínio: `coparaizes.com.br`
 
+## Documentação
 
-[Fernando Gatti](https://github.com/gattifernando)
-
----
-
-⭐️ Se você gostou deste projeto, por favor, dê uma estrela!
+- [`docs/PLANO.md`](docs/PLANO.md): plano da migração e decisões
+- [`TASKS/`](TASKS/README.md): tarefas

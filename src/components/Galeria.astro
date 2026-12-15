@@ -1,0 +1,275 @@
+---
+import { getImage, Image, Picture } from 'astro:assets';
+
+export interface Foto {
+  imagem: ImageMetadata;
+  alt: string;
+}
+
+interface Props {
+  fotos: Foto[];
+  /** Nome da galeria para leitores de tela, ex.: "Fotos da Copa Canelada". */
+  rotulo?: string;
+}
+
+const { fotos, rotulo = 'Fotos' } = Astro.props;
+
+// Sem JS, a miniatura é um link para a foto grande.
+const grandes = await Promise.all(
+  fotos.map((f) =>
+    getImage({ src: f.imagem, width: Math.min(1600, f.imagem.width), format: 'webp' }),
+  ),
+);
+---
+
+<div class="galeria-bloco" data-galeria>
+  <ul class="galeria" aria-label={rotulo}>
+    {fotos.map((foto, i) => (
+      <li>
+        <a href={grandes[i]?.src} data-indice={i}>
+          <Image
+            src={foto.imagem}
+            alt={foto.alt}
+            widths={[400, 800]}
+            sizes="(max-width: 768px) 90vw, 320px"
+            loading="lazy"
+          />
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <dialog class="lightbox" aria-label={rotulo}>
+    <button type="button" class="fechar" data-acao="fechar" aria-label="Fechar">×</button>
+    <button type="button" class="prev" data-acao="anterior" aria-label="Foto anterior">←</button>
+    {fotos.map((foto, i) => (
+      <figure hidden data-foto={i}>
+        <Picture
+          src={foto.imagem}
+          alt={foto.alt}
+          formats={['avif', 'webp']}
+          widths={[800, 1200, Math.min(1600, foto.imagem.width)]}
+          sizes="90vw"
+          loading="lazy"
+        />
+        <figcaption class="visualmente-oculto">
+          Foto {i + 1} de {fotos.length}
+        </figcaption>
+      </figure>
+    ))}
+    <button type="button" class="next" data-acao="proxima" aria-label="Próxima foto">→</button>
+  </dialog>
+</div>
+
+<script>
+for (const bloco of document.querySelectorAll<HTMLElement>('[data-galeria]')) {
+  const dialogo = bloco.querySelector('dialog');
+  const links = [...bloco.querySelectorAll<HTMLAnchorElement>('a[data-indice]')];
+  const figuras = [...bloco.querySelectorAll<HTMLElement>('figure[data-foto]')];
+  if (!dialogo || figuras.length === 0) continue;
+
+  let atual = 0;
+  let origem: HTMLElement | null = null;
+
+  const mostrar = (indice: number) => {
+    atual = (indice + figuras.length) % figuras.length;
+    figuras.forEach((f, i) => {
+      f.hidden = i !== atual;
+    });
+  };
+
+  for (const link of links) {
+    link.addEventListener('click', (evento) => {
+      evento.preventDefault();
+      origem = link;
+      mostrar(Number(link.dataset.indice));
+      dialogo.showModal();
+    });
+  }
+
+  dialogo.addEventListener('click', (evento) => {
+    const alvo = evento.target as HTMLElement;
+    const acao = alvo.closest<HTMLElement>('[data-acao]')?.dataset.acao;
+    if (acao === 'anterior') mostrar(atual - 1);
+    else if (acao === 'proxima') mostrar(atual + 1);
+    // "fechar" ou clique fora da foto (no fundo do <dialog>).
+    else if (acao === 'fechar' || alvo === dialogo) dialogo.close();
+  });
+
+  dialogo.addEventListener('keydown', (evento) => {
+    if (evento.key === 'ArrowLeft') mostrar(atual - 1);
+    else if (evento.key === 'ArrowRight') mostrar(atual + 1);
+  });
+
+  // Deslizar no celular.
+  let inicioX: number | null = null;
+  dialogo.addEventListener(
+    'touchstart',
+    (evento) => {
+      inicioX = evento.touches[0]?.clientX ?? null;
+    },
+    { passive: true },
+  );
+  dialogo.addEventListener('touchend', (evento) => {
+    const fimX = evento.changedTouches[0]?.clientX;
+    if (inicioX === null || fimX === undefined) return;
+    const distancia = fimX - inicioX;
+    if (Math.abs(distancia) > 50) mostrar(distancia > 0 ? atual - 1 : atual + 1);
+    inicioX = null;
+  });
+
+  // O <dialog> devolve o foco ao elemento ativo antes de abrir, mas garantimos a miniatura.
+  dialogo.addEventListener('close', () => origem?.focus());
+}
+</script>
+
+<style>
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 0;
+  list-style: none;
+}
+
+.galeria a {
+  display: block;
+}
+
+.galeria img {
+  width: 100%;
+  height: 150px;
+  display: block;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  object-fit: cover;
+}
+
+/* Lightbox */
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  transition:
+    opacity 0.5s ease,
+    overlay 0.5s allow-discrete,
+    display 0.5s allow-discrete;
+}
+
+.lightbox[open] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+}
+
+@starting-style {
+  .lightbox[open] {
+    opacity: 0;
+  }
+}
+
+.lightbox::backdrop {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.lightbox figure {
+  margin: 0;
+  display: contents;
+}
+
+.lightbox figure[hidden] {
+  display: none;
+}
+
+.lightbox img {
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  max-width: 90%;
+  max-height: 80vh;
+  display: block;
+}
+
+.lightbox button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  color: var(--clara);
+}
+
+.fechar {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  font-weight: bold;
+  line-height: 1;
+  background: none;
+}
+
+.next,
+.prev {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2em;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  border-radius: 50%;
+  width: 1.8em;
+  height: 1.8em;
+  line-height: 1;
+  transition: background-color 0.3s;
+  z-index: 1;
+}
+
+.next {
+  right: 10px;
+}
+
+.prev {
+  left: 10px;
+}
+
+.next:hover,
+.prev:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.galeria a:hover img,
+.galeria a:focus-visible img {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galeria img,
+  .lightbox {
+    transition: none;
+  }
+
+  .galeria a:hover img,
+  .galeria a:focus-visible img {
+    transform: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .galeria {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria img {
+    height: auto;
+  }
+}
+</style>

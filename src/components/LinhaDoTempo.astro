@@ -1,0 +1,183 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { dataIso, formatarData } from '../utils/datas';
+import { textoComEnfase } from '../utils/texto';
+
+const eventos = (await getCollection('eventos')).sort(
+  (a, b) => a.data.data.getTime() - b.data.data.getTime(),
+);
+---
+
+<section class="anteriores" id="linha-do-tempo">
+  <div class="container">
+    <h2 class="titulo-secao">Linha do tempo</h2>
+    <p>
+      Confira uma pequena linha do tempo com os principais momentos de disputas, confraternização e
+      muita diversão que já ocorreram neste lugar.
+    </p>
+    <br>
+
+    <ol class="timeline">
+      {eventos.map((evento, i) => {
+        const e = evento.data;
+        return (
+          <li class:list={['timeline-item', i % 2 === 0 ? 'left' : 'right']}>
+            <Image
+              src={e.imagem}
+              alt={e.imagemAlt}
+              widths={[400, e.imagem.width]}
+              sizes="(max-width: 768px) 90vw, 360px"
+            />
+            <h3 class:list={['titulo', { trofeu: e.oficial }]}>{e.titulo}</h3>
+            <p class="data">
+              <time datetime={dataIso(e.data)}>{e.dataTexto ?? formatarData(e.data)}</time>
+            </p>
+            <p set:html={textoComEnfase(e.resumo)} />
+            {e.pagina && (
+              <p>
+                <a href={`/${e.pagina}`} class="button">
+                  Ver mais<span class="visualmente-oculto"> sobre {e.titulo}</span>
+                </a>
+              </p>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>
+
+<style>
+.anteriores {
+  background: var(--principal);
+}
+
+/* Era um <h2>: mesmo visual (fonte de título, 1rem e as margens de h2). */
+.titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  margin-top: 0.83em;
+  margin-bottom: 10px;
+}
+
+.timeline {
+  position: relative;
+  margin: 0 auto;
+  padding: 80px 0 50px 0;
+  list-style: none;
+}
+
+.timeline img {
+  border-radius: 10px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  background-color: var(--secundaria);
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  padding: 30px;
+  position: relative;
+  background-color: var(--clara);
+  width: calc(50% - 60px);
+  border-radius: 20px;
+  margin-top: -50px;
+}
+
+.timeline-item p {
+  margin-bottom: 0;
+  font-size: 0.8rem;
+  line-height: 1.2rem;
+}
+
+/* A data era um <h3 class="data">: sem margem, como antes. */
+.timeline-item .data {
+  margin: 0;
+  line-height: normal;
+}
+
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  right: -24px;
+  background-color: var(--clara);
+  border: 4px solid var(--secundaria);
+  top: 50%;
+  transform: translateY(-50%);
+  bottom: 0;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.left {
+  left: -1%;
+}
+
+.right {
+  left: 51%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .left {
+      animation: aparecerEsquerda 1ms ease-in-out;
+      animation-timeline: view();
+      animation-range: cover 0% cover 40%;
+    }
+
+    .right {
+      animation: aparecerDireita 1ms ease-in-out;
+      animation-timeline: view();
+      animation-range: cover 0% cover 40%;
+    }
+  }
+}
+
+.right::after {
+  left: -24px;
+}
+
+.button {
+  background-color: #dddddd;
+  color: var(--escura);
+  padding: 10px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: background-color 0.3s;
+  text-align: center;
+  display: block;
+}
+
+.button:hover {
+  background-color: var(--principal);
+}
+
+@media screen and (max-width: 768px) {
+  .timeline {
+    padding: 20px 0;
+  }
+
+  .timeline-item {
+    width: calc(100% - 60px);
+    left: 0; /* vence .left/.right: mesma especificidade, vem depois */
+    margin: 0;
+    margin-top: 30px;
+  }
+
+  .timeline-item::after {
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+</style>

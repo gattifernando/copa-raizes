@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/trofeu-vetor.png';
+
+interface Props {
+  /** A página tem a linha do tempo? Se não tiver, o link leva para a da home. */
+  temLinhaDoTempo?: boolean;
+}
+
+const { temLinhaDoTempo = true } = Astro.props;
+const linkLinhaDoTempo = temLinhaDoTempo ? '#linha-do-tempo' : '/#linha-do-tempo';
+---
+
+<nav class="navbar" aria-label="Principal">
+  <div class="container">
+    <div class="navbar-content">
+      <ul class="navbar-list">
+        <li class="navbar-item"><a href="/" class="navbar-link">Página Inicial</a></li>
+        <li>
+          <a href="#topo">
+            <Image
+              src={logo}
+              width={160}
+              alt="Voltar ao topo"
+              class="navbar-logo"
+              loading="eager"
+            />
+          </a>
+        </li>
+        <li class="navbar-item">
+          <a href={linkLinhaDoTempo} class="navbar-link">Linha do Tempo</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<style>
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background-color: var(--clara);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  padding: 10px 0 25px 0;
+}
+
+/* O menu aparece ao rolar o começo da página. Sem suporte (ou com menos movimento), fica sempre visível. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 769px) {
+  @supports (animation-timeline: scroll()) {
+    .navbar {
+      animation: fadeIn 0.5s ease-in forwards;
+      animation-timeline: scroll();
+      /* Era "cover 0% 10%": o minificador reescreve isso como "cover 10%", que muda o sentido.
+         Numa timeline de scroll() o nome "cover" não tem efeito, então "0% 10%" é o mesmo intervalo. */
+      animation-range: 0% 10%;
+    }
+  }
+}
+
+.navbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+  list-style: none;
+  margin: 0;
+  padding-left: 23px;
+  gap: 10px;
+}
+
+.navbar-item {
+  font-size: 16px;
+}
+
+.navbar-link {
+  text-decoration: none;
+  color: var(--escura);
+  transition: color 0.3s;
+  padding: 5px 10px;
+}
+
+.navbar-link:hover {
+  color: var(--principal);
+}
+
+.navbar-logo {
+  height: 80px;
+  width: auto;
+  border-radius: 100%;
+  overflow: hidden;
+}
+
+@media screen and (max-width: 768px) {
+  .navbar {
+    padding: 10px 0 50px 0;
+  }
+
+  /* Cabe em 375 px numa linha só, sem encostar na borda. */
+  .navbar-list {
+    padding-left: 0;
+  }
+
+  .navbar-item {
+    white-space: nowrap;
+  }
+
+  .navbar-link {
+    padding: 5px 6px;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .navbar-item {
+    font-size: 14px;
+  }
+
+  .navbar-link {
+    padding: 5px 2px;
+  }
+}
+</style>

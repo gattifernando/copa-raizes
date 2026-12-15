@@ -1,0 +1,72 @@
+---
+import { getImage } from 'astro:assets';
+import logo from '../assets/copa.webp';
+import Banner from '../components/Banner.astro';
+import DadosEstruturados from '../components/DadosEstruturados.astro';
+import LinhaDoTempo from '../components/LinhaDoTempo.astro';
+import Base from '../layouts/Base.astro';
+import { local, organizacao, SITE } from '../utils/dadosEstruturados';
+
+const descricao =
+  'Copa Raízes - Campeonato de futebol que une famílias e celebra a paixão pelo esporte, promovendo integração e cultura.';
+const imagemLogo = await getImage({ src: logo, width: 512, format: 'png' });
+
+const dados = {
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE}/#site`,
+      url: `${SITE}/`,
+      name: 'Copa Raízes',
+      description: descricao,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': organizacao['@id'] },
+    },
+    {
+      ...organizacao,
+      description:
+        'Campeonato de futebol que promove união familiar e celebra o esporte, em Vinhático (Montanha - ES), desde o Natal de 2007.',
+      logo: new URL(imagemLogo.src, SITE).href,
+      location: local,
+    },
+  ],
+};
+---
+
+<Base titulo="Copa Raízes - Campeonato de Futebol" descricao={descricao}>
+  <DadosEstruturados slot="head" dados={dados} />
+  <Banner />
+  <section class="sobre" id="o-que-e">
+    <div class="container">
+      <h1>O que é a Copa Raízes?</h1>
+      <p>
+        A Copa Raízes é um campeonato de futebol que promove união familiar e celebra o esporte. É
+        um evento que reúne famílias e amigos para diversão e confraternização.
+      </p>
+      <p>
+        O evento é realizado de forma esporádica e sem data definida, mas sempre no distrito de
+        Vinhático (cidade de Montanha), no extremo norte do Espírito Santo.
+      </p>
+      <p>
+        A Copa Raízes recebeu este nome agora, mas pretende representar e fazer memória de todas as
+        disputas realizadas neste local, desde o Natal de 2007 até os dias de hoje. Sendo assim, vai
+        também unificar e eternizar com menções no próprio troféu aquelas disputas que tiveram um
+        nível de organização maior e foram tidas como verdadeiras Copas. São elas: Desafio de Natal
+        2008 1 e 2; Taça Buscapé 2015, Copa Canelada 2017 e RessacaBol 2017.
+      </p>
+    </div>
+  </section>
+  <LinhaDoTempo />
+</Base>
+
+<style>
+.sobre {
+  color: var(--clara);
+}
+
+@media screen and (max-width: 768px) {
+  .sobre {
+    padding: 20px;
+  }
+}
+</style>

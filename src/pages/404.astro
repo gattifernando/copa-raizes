@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  titulo="Página não encontrada - Copa Raízes"
+  descricao="Esta página não existe no site da Copa Raízes."
+  temLinhaDoTempo={false}
+  indexar={false}
+>
+  <section class="nao-encontrada">
+    <div class="container">
+      <h1>Bola fora!</h1>
+      <p>A página que você procurou não existe ou mudou de endereço.</p>
+      <p class="links">
+        <a href="/" class="button">Página inicial</a>
+        <a href="/#linha-do-tempo" class="button">Linha do tempo</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+.nao-encontrada {
+  min-height: 60vh;
+  padding-top: 140px;
+  color: var(--clara);
+  text-align: center;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Mesmo botão do "Ver mais" da linha do tempo. */
+.button {
+  background-color: #dddddd;
+  color: var(--escura);
+  padding: 10px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.button:hover {
+  background-color: var(--principal);
+}
+</style>

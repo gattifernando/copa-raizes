@@ -1,0 +1,17 @@
+---
+/**
+ * JSON-LD (schema.org) no <head>. Usar com slot="head" no layout Base.
+ * O "<" é escapado para o texto nunca fechar o <script> antes da hora.
+ */
+interface Props {
+  dados: Record<string, unknown>;
+}
+
+const { dados } = Astro.props;
+const json = JSON.stringify({ '@context': 'https://schema.org', ...dados }).replace(
+  /</g,
+  '\\u003c',
+);
+---
+
+<script type="application/ld+json" set:html={json} />
